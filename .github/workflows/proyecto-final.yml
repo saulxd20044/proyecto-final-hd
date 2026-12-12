@@ -1,0 +1,37 @@
+# Workflow del Proyecto Final – Herramientas de Desarrollo (2026-2)
+# Alumno: Jose Carlos Calle Vega
+name: Grupo Jose Carlos Calle Vega          # 1) Nombre del workflow = nombre del grupo
+on:                                         # 2) Se activa con un push a la rama principal
+  push:
+    branches: [ main ]
+env:                                        # 3) Tres variables de entorno "env"
+  CURSO: "Herramientas de Desarrollo"
+  ALUMNO: "Jose Carlos Calle Vega"
+  DESPEDIDA: "true"                         # Controla los pasos condicionales
+jobs:
+  proyecto-final:
+    runs-on: ubuntu-latest
+    steps:
+      # 4) Mensaje de saludo al grupo
+      - name: Prueba de mensajes
+        run: echo "¡Hola, grupo! Bienvenidos al workflow del Proyecto Final."
+      # 5) Mostrar las tres variables creadas en el workflow
+      - name: Variables creada en el workflow
+        run: |
+          echo "Curso: ${{ env.CURSO }}"
+          echo "Alumno: ${{ env.ALUMNO }}"
+          echo "Despedida activada: ${{ env.DESPEDIDA }}"
+      # 6) y 7) Tres variables propias de GitHub Actions (contexto "github")
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Nombre del repositorio: ${{ github.repository }}"
+          echo "Dueño del repositorio: ${{ github.repository_owner }}"
+          echo "Usuario que hizo el push: ${{ github.actor }}"
+      # 8) Condicional verdadera: SÍ se ejecuta
+      - name: Con Despedida
+        if: env.DESPEDIDA == 'true'
+        run: echo "¡Hasta luego, grupo! El workflow terminó correctamente."
+      # 8) Condicional falsa: NO se ejecuta (no se imprime)
+      - name: Sin despedida
+        if: env.DESPEDIDA == 'false'
+        run: echo "Este mensaje no debería imprimirse."
