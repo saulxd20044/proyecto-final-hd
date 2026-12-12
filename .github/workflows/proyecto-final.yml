@@ -7,7 +7,7 @@ on:                                         # 2) Se activa con un push a la rama
 env:                                        # 3) Tres variables de entorno "env"
   CURSO: "Herramientas de Desarrollo"
   ALUMNO: "Jose Carlos Calle Vega"
-  DESPEDIDA: "true"                         # Controla los pasos condicionales
+  DESPEDIDA: "false"                        # Controla los pasos condicionales
 jobs:
   proyecto-final:
     runs-on: ubuntu-latest
